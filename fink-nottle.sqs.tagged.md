@@ -5,14 +5,17 @@ key to outgoing message maps.
 
 # Example
 
-```clojure
-(require '[fink-nottle.sqs.tagged :as sqs.tagged]
-         '[fink-nottle.sqs.channeled :as sqs.channeled])
+## Definition
 
+```clojure
 (defmethod sqs.tagged/message-in  :edn [_ body]
   (clojure.edn/read-string body))
 (defmethod sqs.tagged/message-out :edn [_ body] (pr-str body))
+```
 
+## Usage
+
+```clojure
 (defn send-loop! [creds queue-url]
   (let [{:keys [in-chan]}
         (sqs.channeled/batching-sends creds queue-url)]
