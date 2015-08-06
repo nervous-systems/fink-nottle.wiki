@@ -61,7 +61,7 @@
 
   - Channel contains queue URL
 
-## Examples
+### Examples
 
 ```clojure
 (create-queue! creds queue-name {:attrs {:delay-seconds 5}})
@@ -79,15 +79,15 @@
 
 ## [delete-queue](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteQueue.html)
 ```clojure
-(delete-queue! creds queue-url messages & [opts {:keys [chan close?]}])
+(delete-queue! creds queue-url & [opts {:keys [chan close?]}])
 ```
 
 ## [get-queue-attributes](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html)
 ```clojure
 (get-queue-attributes! creds queue-url attrs & [opts {:keys [chan close?]}])
 ```
- - `attrs` is a vector of attribute names
- - `
+ - `attrs` is `:all`, or a vector of attribute names
+
 ## [set-queue-attributes](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html)
 
 ```clojure
