@@ -157,7 +157,7 @@
   creds queue-url attrs
   & [opts {:keys [chan close?]}])
 ```
- - `attrs` is `:all`, or a vector of attribute names
+ - `:attrs` is `:all`, or a vector of attribute names
 
 ## [set-queue-attributes](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html)
 

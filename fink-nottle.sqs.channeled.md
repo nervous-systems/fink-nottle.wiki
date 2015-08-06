@@ -32,7 +32,7 @@
 
 ```clojure
 (batching-deletes creds queue-url
-  & [{:keys [period-ms threshold chan close?]
+  & [{:keys [period-ms threshold in-chan error-chan close?]
       :or {period-ms 200 threshold 10 close? true}}])
 ```
 
