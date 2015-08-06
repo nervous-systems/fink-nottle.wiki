@@ -21,7 +21,7 @@
 (processed! creds queue-url message & [{:keys [chan close]}])
 ```
 
- - Calls [[fink-nottle.sqs#sqs-api_delete-message|delete-message]], but accepts a
+ - Calls [[#delete-message|delete-message]], but accepts a
    message map, rather than a direct receipt handle.
 
 ## get-queue-attribute!
@@ -30,7 +30,7 @@
 (get-queue-attribute! creds queue-url attr & [{:keys [chan close]}])
 ```
 
- - Calls [[fink-nottle#sqs-api_get-queue-attributes|get-queue-attributes]], returning a single value
+ - Calls [[fink-nottle#get-queue-attributes|get-queue-attributes]], returning a single value
  - Attribute names are kebab-skewered versions of SQS API names, e.g. `:appromixate-number-of-messages-not-visible`, etc.
 
 # SQS API
@@ -38,7 +38,8 @@
 ## [change-message-visibility](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html)
 
 ```clojure
-(change-message-visibility! creds queue-url receipt-handle visibility-timeout
+(change-message-visibility!
+  creds queue-url receipt-handle visibility-timeout
   & [opts {:keys [chan close?]}])
 ```
 ## [change-message-visibility-batch](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibilityBatch.html)
@@ -50,7 +51,8 @@
 
 ## [list-dead-letter-source-queues](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ListDeadLetterSourceQueues.html)
 ```clojure
-(list-dead-letter-source-queues! creds queue-url & [opts {:keys [chan close?]}])
+(list-dead-letter-source-queues!
+  creds queue-url & [opts {:keys [chan close?]}])
 ```
 
 ## [create-queue](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_CreateQueue.html)
@@ -69,14 +71,17 @@
 
 ## [delete-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
 ```clojure
-(delete-message! creds queue-url receipt-handle & [opts {:keys [chan close?]}])
+(delete-message!
+  creds queue-url receipt-handle & [opts {:keys [chan close?]}])
 ```
 
 - See [[fink-nottle.sqs.channeled#batching-deletes|sqs.channeled/batching-deletes]]
 
 ## [delete-message-batch](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessageBatch.html)
 ```clojure
-(delete-message-batch! creds queue-url messages & [opts {:keys [chan close?]}])
+(delete-message-batch!
+  creds queue-url messages
+  & [opts {:keys [chan close?]}])
 ```
 
 - See [[fink-nottle.sqs.channeled#batching-deletes|sqs.channeled/batching-deletes]]
@@ -88,7 +93,9 @@
 
 ## [get-queue-attributes](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html)
 ```clojure
-(get-queue-attributes! creds queue-url attrs & [opts {:keys [chan close?]}])
+(get-queue-attributes!
+  creds queue-url attrs
+  & [opts {:keys [chan close?]}])
 ```
  - `attrs` is `:all`, or a vector of attribute names
 
