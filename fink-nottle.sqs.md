@@ -30,7 +30,7 @@
 (get-queue-attribute! creds queue-url attr & [{:keys [chan close]}])
 ```
 
- - Calls [[get-queue-attributes!|fink-nottle#get-queue-attributes]], returning a single value
+ - Calls [[get-queue-attributes!|fink-nottle.sqs#get-queue-attributes]], returning a single value
  - Attribute names are kebab-skewered versions of SQS API names, e.g. `:appromixate-number-of-messages-not-visible`, etc.
 
 # SQS API
@@ -75,7 +75,7 @@
   creds queue-url receipt-handle & [opts {:keys [chan close?]}])
 ```
 
-- See [[fink-nottle.sqs.channeled#batching-deletes|sqs.channeled/batching-deletes]]
+- See [[sqs.channeled/batching-deletes|fink-nottle.sqs.channeled#batching-deletes]]
 
 ## [delete-message-batch](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessageBatch.html)
 ```clojure
@@ -102,7 +102,9 @@
 ## [set-queue-attributes](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html)
 
 ```clojure
-(set-queue-attributes! creds queue-url name value & [opts {:keys [chan close?]}])
+(set-queue-attributes!
+  creds queue-url name value
+  & [opts {:keys [chan close?]}])
 ```
 
 - AFAICT, SQS only allows setting a single attribute at a time, post-creation.  `fink-nottle.sqs/set-queue-attribute!` is a more honest alias for this function.
