@@ -4,15 +4,6 @@ All functions have identical behaviour:
  - Consuming values will result in subsequent fetches, with the values placed in order on the output channel
  - `:maximum` can be used as a convenient alternative to `async/take`
 
-# [list-platform-applications!](http://docs.aws.amazon.com/sns/latest/APIReference/API_ListPlatformApplications.html)
-
-```clojure
-(list-platform-applications! creds
-  & [{:keys [maximimum chan close?]}])
-```
-
-# [list-endpoints-by-platform-application!](http://docs.aws.amazon.com/sns/latest/APIReference/API_ListEndpointsByPlatformApplication.html)
-
 # Example
 
 ```clojure
@@ -22,6 +13,16 @@ All functions have identical behaviour:
     {:chan (async/chan 100 (map :protocol))}))
 ;; => ["lambda" "application" "sns" ...]
 ```
+
+
+# [list-platform-applications!](http://docs.aws.amazon.com/sns/latest/APIReference/API_ListPlatformApplications.html)
+
+```clojure
+(list-platform-applications! creds
+  & [{:keys [maximimum chan close?]}])
+```
+
+# [list-endpoints-by-platform-application!](http://docs.aws.amazon.com/sns/latest/APIReference/API_ListEndpointsByPlatformApplication.html)
 
 ```clojure
 (list-endpoints-by-platform-application! creds arn
