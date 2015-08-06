@@ -6,7 +6,6 @@
 ```clojure
 (create-queue! creds queue-name & [{:keys [attrs]} {:keys [chan close?]}])
 ```
-
   - Channel contains queue URL
 
 ### Examples
@@ -41,30 +40,34 @@
            :text "hello"}})
 ;; => {:id "d05882e7-7f97-4e7d-a1d1-79cc036d231f"
 ;;     :body-md5 "8b1a9953c4611296a827abf8c47804d7"}
-
+```
 
 ## [receive-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
 
 ```clojure
 (receive-message! creds queue-url
-  & [{:keys [maximum wait-seconds visibility-timeout attrs]}
+  & [{:keys [maximum wait-seconds visibility-timeout attrs meta]}
      {:keys [chan close?]}])
 ```
 
- - Defaults to returning `:all` attributes.  Per SQS, `:attrs` is either `:all`, or a sequence of attribute names
  - Channel contains a sequence of message maps
+ - Defaults to returning `:all` attributes.  Per SQS, `:attrs` is either `:all`, or a sequence of attribute names
+ - `:meta` is either `:all`, or a sequence of SQS-level message attributes.
  - See [[sqs.channeled/receive!|fink-nottle.sqs.channeled#receive]]
 
 ### Examples
 
 ```clojure
-(sqs/receive-message! creds url)
+(sqs/receive-message! creds url {:meta :all})
 ;; => ({:body "Hello",
 ;;      :body-md5 "8b1a9953c4611296a827abf8c47804d7",
 ;;      :id "d05882e7-7f97-4e7d-a1d1-79cc036d231f",
 ;;      :receipt-handle ...,
 ;;      :attrs {:byte-array [1, 2, 3], :number 5N, :text "hello"},
-;;      :meta {}})
+;;      :meta {:sender-id "AIDAJMOESM4MN6COCY62Y",
+;;             :approximate-first-receive-timestamp 1438898790773,
+;;             :approximate-receive-count 3,
+;;             :sent-timestamp 1438898784046}})
 ```
 
 ## [delete-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
@@ -73,7 +76,7 @@
   creds queue-url receipt-handle & [opts {:keys [chan close?]}])
 ```
 
-- See [[sqs.channeled/batching-deletes|fink-nottle.sqs.channeled#batching-deletes]]
+- See [[sqs.channeled/batching-deletes|fink-nottle.sqs.channeled#batching-deletes]] and [[processed!|fink-nottle.sqs#processed]]
 
 # Utilities
 

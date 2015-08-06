@@ -2,7 +2,7 @@
 
 ```clojure
 (receive! creds queue-url
-  & [{:keys [maximum wait-seconds visibility-timeout attrs]
+  & [{:keys [maximum wait-seconds visibility-timeout attrs meta]
       :or {maximum 10 wait-seconds 20}
      {:keys [chan close?]}])
 ```
