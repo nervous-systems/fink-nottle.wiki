@@ -13,7 +13,7 @@ haven't been elevated into positional arguments.
 - `chan` and `close?` are valid for `req-args`
 
 If using the library with Clojure, blocking/double-bang versions of each
-[[fink-nottle.sqs]] & [[fink-nottle.sns]] function are available.
+[[fink-nottle.sqs|sqs]] & [[fink-nottle.sns|sns]] function are available.
 
 # Namespaces
 
@@ -22,6 +22,7 @@ If using the library with Clojure, blocking/double-bang versions of each
  - [[fink-nottle.sqs.tagged|sqs.tagged]]
  - [[fink-nottle.sns|sns]]
  - [[fink-nottle.sns.channeled|sns.channeled]]
+ - [[fink-nottle.sns.consume|sns.consume]]
 
 # Notes
 
