@@ -17,12 +17,11 @@ If using the library with Clojure, blocking/double-bang versions of each
 
 # Namespaces
 
- - [[fink-nottle.sqs]]
- - [[fink-nottle.sqs.channeled]]
- - [[fink-nottle.sqs.tagged]]
-
- - [[fink-nottle.sns]]
- - [[fink-nottle.sns.channeled]]
+ - [[fink-nottle.sqs|sqs]]
+ - [[fink-nottle.sqs.channeled|sqs.channeled]]
+ - [[fink-nottle.sqs.tagged|sqs.tagged]]
+ - [[fink-nottle.sns|sns]]
+ - [[fink-nottle.sns.channeled|sns.channeled]]
 
 # Notes
 

@@ -27,7 +27,7 @@
 
 ```
 
- - See [[sqs.channeled/batching-sends|fink-nottle.sqs.channeled#batching-sends]]
+ - See [[sqs.channeled/batching-sends|sqs.channeled#batching-sends]]
 
 ### Examples
 
@@ -52,7 +52,7 @@
  - Channel contains a sequence of message maps
  - Defaults to returning `:all` attributes.  Per SQS, `:attrs` is either `:all`, or a sequence of attribute names
  - `:meta` is either `:all`, or a sequence of SQS-level message attributes.
- - See [[sqs.channeled/receive!|fink-nottle.sqs.channeled#receive]]
+ - See [[sqs.channeled/receive!|sqs.channeled#receive]]
 
 ### Examples
 
@@ -75,7 +75,7 @@
   creds queue-url receipt-handle & [opts {:keys [chan close?]}])
 ```
 
-- See [[sqs.channeled/batching-deletes|fink-nottle.sqs.channeled#batching-deletes]] and [[processed!|fink-nottle.sqs#processed]]
+- See [[sqs.channeled/batching-deletes|sqs.channeled#batching-deletes]] and [[processed!|sqs#processed]]
 
 # Utilities
 
@@ -100,7 +100,7 @@
 (processed! creds queue-url message & [{:keys [chan close]}])
 ```
 
- - Calls [[delete-message!|fink-nottle.sqs#delete-message]], but accepts a
+ - Calls [[delete-message!|sqs#delete-message]], but accepts a
    message map, rather than a direct receipt handle.
 
 ## get-queue-attribute!
@@ -109,7 +109,7 @@
 (get-queue-attribute! creds queue-url attr & [{:keys [chan close]}])
 ```
 
- - Calls [[get-queue-attributes!|fink-nottle.sqs#get-queue-attributes]], returning a single value
+ - Calls [[get-queue-attributes!|sqs#get-queue-attributes]], returning a single value
  - Attribute names are kebab-skewered versions of SQS API names, e.g. `:appromixate-number-of-messages-not-visible`, etc.
 
 
@@ -143,7 +143,7 @@
   & [opts {:keys [chan close?]}])
 ```
 
-- See [[sqs.channeled/batching-deletes|fink-nottle.sqs.channeled#batching-deletes]]
+- See [[sqs.channeled/batching-deletes|sqs.channeled#batching-deletes]]
 
 ## [delete-queue!](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteQueue.html)
 ```clojure
@@ -204,5 +204,5 @@
   & [{:keys [generate-ids]} {:keys [chan close?]}])
 ```
 
- - See [[sqs.channeled/batching-sends|fink-nottle.sqs.channeled#batching-sends]]
+ - See [[sqs.channeled/batching-sends|sqs.channeled#batching-sends]]
 

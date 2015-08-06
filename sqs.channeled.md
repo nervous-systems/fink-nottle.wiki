@@ -22,7 +22,7 @@
 ```
 
 - Returns a map having keys `:in-chan`, `:error-chan`
-- The in channel accepts maps, as per [[sqs/send-message!|fink-nottle.sqs#send-message]]
+- The in channel accepts maps, as per [[sqs/send-message!|sqs#send-message]]
 - By default, neither channel is buffered
 - Failure to consume a value from `:error-chan` will suspend the processing of values written to `:in-chan`.  Use a buffered error channel (or actually handle errors) if this behaviour is undesirable.
 - `:period-ms` is the maximum amount of time to wait after a put on `:in-chan` before submitting the pending batch
@@ -36,5 +36,5 @@
       :or {period-ms 200 threshold 10 close? true}}])
 ```
 
-- Identical behaviour to [[batching-sends|fink-nottle.sqs.channeled#batching-sends]]
+- Identical behaviour to [[batching-sends|sqs.channeled#batching-sends]]
 - Accepts message maps
