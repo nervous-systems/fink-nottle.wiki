@@ -1,3 +1,80 @@
+
+# Common SQS Functions
+
+## [create-queue](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_CreateQueue.html)
+
+```clojure
+(create-queue! creds queue-name & [{:keys [attrs]} {:keys [chan close?]}])
+```
+
+  - Channel contains queue URL
+
+### Examples
+
+```clojure
+(sqs/create-queue! creds "the-test-queue" {:attrs {:delay-seconds 5}})
+;; => "https://sqs.us-east-1.amazonaws.com/151963828411/the-test-queue"
+
+(sqs/get-queue-attribute!
+  creds
+  "https://sqs.us-east-1.amazonaws.com/151963828411/the-test-queue"
+  :delay-seconds)
+;; => 5
+```
+
+## [send-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html)
+```clojure
+(send-message! creds queue-url
+  & [{:keys [attrs delay-seconds body]} {:keys [chan close?]}])
+
+```
+
+ - See [[sqs.channeled/batching-sends|fink-nottle.sqs.channeled#batching-sends]]
+
+### Examples
+
+```clojure
+(sqs/send-message! creds url
+  {:body "Hello"
+   :attrs {:byte-array (byte-array [1 2 3])
+           :number 5
+           :text "hello"}})
+;; => {:id "d05882e7-7f97-4e7d-a1d1-79cc036d231f"
+;;     :body-md5 "8b1a9953c4611296a827abf8c47804d7"}
+
+
+## [receive-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
+
+```clojure
+(receive-message! creds queue-url
+  & [{:keys [maximum wait-seconds visibility-timeout attrs]}
+     {:keys [chan close?]}])
+```
+
+ - Defaults to returning `:all` attributes.  Per SQS, `:attrs` is either `:all`, or a sequence of attribute names
+ - Channel contains a sequence of message maps
+ - See [[sqs.channeled/receive!|fink-nottle.sqs.channeled#receive]]
+
+### Examples
+
+```clojure
+(sqs/receive-message! creds url)
+;; => ({:body "Hello",
+;;      :body-md5 "8b1a9953c4611296a827abf8c47804d7",
+;;      :id "d05882e7-7f97-4e7d-a1d1-79cc036d231f",
+;;      :receipt-handle ...,
+;;      :attrs {:byte-array [1, 2, 3], :number 5N, :text "hello"},
+;;      :meta {}})
+```
+
+## [delete-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
+```clojure
+(delete-message!
+  creds queue-url receipt-handle & [opts {:keys [chan close?]}])
+```
+
+- See [[sqs.channeled/batching-deletes|fink-nottle.sqs.channeled#batching-deletes]]
+
 # Utilities
 
 ## queue-size!
@@ -33,7 +110,8 @@
  - Calls [[get-queue-attributes!|fink-nottle.sqs#get-queue-attributes]], returning a single value
  - Attribute names are kebab-skewered versions of SQS API names, e.g. `:appromixate-number-of-messages-not-visible`, etc.
 
-# SQS API
+
+# Remaining SQS API
 
 ## [change-message-visibility](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html)
 
@@ -55,27 +133,6 @@
   creds queue-url & [opts {:keys [chan close?]}])
 ```
 
-## [create-queue](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_CreateQueue.html)
-
-```clojure
-(create-queue! creds queue-name & [{:keys [attrs]} {:keys [chan close?]}])
-```
-
-  - Channel contains queue URL
-
-### Examples
-
-```clojure
-(create-queue! creds queue-name {:attrs {:delay-seconds 5}})
-```
-
-## [delete-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
-```clojure
-(delete-message!
-  creds queue-url receipt-handle & [opts {:keys [chan close?]}])
-```
-
-- See [[sqs.channeled/batching-deletes|fink-nottle.sqs.channeled#batching-deletes]]
 
 ## [delete-message-batch](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessageBatch.html)
 ```clojure
@@ -137,38 +194,6 @@
 (remove-permission! creds queue-url label & [opts {:keys [chan close?]}])
 ```
 
-## [send-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html)
-```clojure
-(send-message! creds queue-url
-  & [{:keys [attrs delay-seconds body]} {:keys [chan close?]}])
-
-```
-
- - See [[sqs.channeled/batching-sends|fink-nottle.sqs.channeled#batching-sends]]
-
-### Examples
-
-```clojure
-(sqs/send-message! creds url {:body "body" :attrs {:x "value"}})
-```
-
-## [receive-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
-
-```clojure
-(receive-message! creds queue-url
-  & [{:keys [maximum wait-seconds visibility-timeout attrs]}
-     {:keys [chan close?]}])
-```
-
- - Defaults to returning `:all` attributes.  Per SQS, `:attrs` is either `:all`, or a sequence of attribute names
- - Channel contains a vector of message maps
- - See [[sqs.channeled/receive!|fink-nottle.sqs.channeled#receive]]
-
-### Examples
-
-```clojure
-(sqs/receive-message! creds url {:wait-seconds 2 :attrs [:x]})
-```
 
 ## [send-message-batch](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessageBatch.html)
 
