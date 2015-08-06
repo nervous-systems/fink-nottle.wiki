@@ -28,17 +28,16 @@ If using the library with Clojure, blocking/double-bang versions of each
 
 ## Errors
 
-All of the basic SQS/SNS functions (barring the "channeled" namespaces) return a
-channel containing no values, or a single value.  In the event of an error, the
-channel will contain an `ExceptionInfo` instance, wrapped around a map with
-`:type` and `:message` keys.
+All of the basic SQS/SNS functions return a channel containing no values, or a
+single value.  In the event of an error, the channel will contain an
+`ExceptionInfo` instance, wrapped around a map with `:type` and `:message` keys.
 
 The `:type` values associated with errors are keywords obtained directly from
 the remote API, e.g. `:empty-batch-request`, etc.
 
 ## SQS Message Attribute Types
 
- - In Clojure, byte arrays map back and forth with binary message attributes.  In Clojurescript/Node [Buffer](https://nodejs.org/api/buffer.html) instances are currently used.
+ - In Clojure, byte arrays map back and forth with binary message attributes.  In Clojurescript/Node, [Buffer](https://nodejs.org/api/buffer.html) instances are currently used.
  - Numerical message attributes will be retrieved as either `BigDecimal` or `BigInteger` in Clojure.  In Node/Clojurescript, [bignumber.js](https://github.com/MikeMcl/bignumber.js/)
 is used for wrapping retrieved numerical attributes.  To adjust for the
 awkwardness of comparing these with their input values, Javascript `Number`
