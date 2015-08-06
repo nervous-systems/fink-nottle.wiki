@@ -4,7 +4,7 @@
 (receive! creds queue-url
   & [{:keys [maximum wait-seconds visibility-timeout attrs]}
      {:keys [chan close?]}])
-````
+```
 
 # batching-sends!
 
