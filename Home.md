@@ -24,14 +24,7 @@ If using the library with Clojure, blocking/double-bang versions of each
  - [[fink-nottle.sns]]
  - [[fink-nottle.sns.channeled]]
 
-# SQS Message Attributes Types
-
- - In Clojure, byte arrays map back and forth with binary message attributes.  In Clojurescript/Node [Buffer](https://nodejs.org/api/buffer.html) instances are currently used.
- - Numerical message attributes will be retrieved as either `BigDecimal` or `BigInteger` in Clojure.  In Node/Clojurescript, [bignumber.js](https://github.com/MikeMcl/bignumber.js/)
-is used for wrapping retrieved numerical attributes.  To adjust for the
-awkwardness of comparing these with their input values, Javascript `Number`
-instances are used for integer values having <= 15 digits of precision.  I'm
-open-minded about other approaches
+# Notes
 
 ## Errors
 
@@ -42,3 +35,13 @@ channel will contain an `ExceptionInfo` instance, wrapped around a map with
 
 The `:type` values associated with errors are keywords obtained directly from
 the remote API, e.g. `:empty-batch-request`, etc.
+
+## SQS Message Attribute Types
+
+ - In Clojure, byte arrays map back and forth with binary message attributes.  In Clojurescript/Node [Buffer](https://nodejs.org/api/buffer.html) instances are currently used.
+ - Numerical message attributes will be retrieved as either `BigDecimal` or `BigInteger` in Clojure.  In Node/Clojurescript, [bignumber.js](https://github.com/MikeMcl/bignumber.js/)
+is used for wrapping retrieved numerical attributes.  To adjust for the
+awkwardness of comparing these with their input values, Javascript `Number`
+instances are used for integer values having <= 15 digits of precision.  I'm
+open-minded about other approaches
+
