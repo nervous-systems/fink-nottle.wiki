@@ -72,10 +72,14 @@
 (delete-message! creds queue-url receipt-handle & [opts {:keys [chan close?]}])
 ```
 
+- See [[fink-nottle.sqs.channeled#batching-deletes|sqs.channeled/batching-deletes]]
+
 ## [delete-message-batch](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessageBatch.html)
 ```clojure
 (delete-message-batch! creds queue-url messages & [opts {:keys [chan close?]}])
 ```
+
+- See [[fink-nottle.sqs.channeled#batching-deletes|sqs.channeled/batching-deletes]]
 
 ## [delete-queue](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteQueue.html)
 ```clojure
@@ -131,6 +135,8 @@
 
 ```
 
+ - See [[fink-nottle.sqs.channeled#batching-sends|sqs.channeled/batching-sends]]
+
 ### Examples
 
 ```clojure
@@ -147,6 +153,7 @@
 
  - Defaults to returning `:all` attributes.  Per SQS, `:attrs` is either `:all`, or a sequence of attribute names
  - Channel contains a vector of message maps
+ - See [[fink-nottle.sqs.channeled#receive|sqs.channeled/receive]]
 
 ### Examples
 
@@ -161,4 +168,5 @@
   & [{:keys [generate-ids]} {:keys [chan close?]}])
 ```
 
+ - See [[fink-nottle.sqs.channeled#batching-sends|sqs.channeled/batching-sends]]
 

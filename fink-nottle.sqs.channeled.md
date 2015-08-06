@@ -6,7 +6,7 @@
      {:keys [chan close?]}])
 ```
 
-# batching-sends!
+# batching-sends
 
 ```clojure
 (batching-sends creds queue-url
@@ -14,7 +14,7 @@
       :or {period-ms 200 threshold 10 close? true}}])
 ```
 
-# batching-deletes!
+# batching-deletes
 
 ```clojure
 (batching-deletes creds queue-url
