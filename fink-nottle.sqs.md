@@ -21,8 +21,17 @@
 (processed! creds queue-url message & [{:keys [chan close]}])
 ```
 
- - Calls [[fink-nottle.sqs#delete-message|delete-message]], but accepts a
+ - Calls [[fink-nottle.sqs#sqs-api_delete-message|delete-message]], but accepts a
    message map, rather than a direct receipt handle.
+
+## get-queue-attribute!
+
+```clojure
+(get-queue-attribute! creds queue-url attr & [{:keys [chan close]}])
+```
+
+ - Calls [[fink-nottle#sqs-api_get-queue-attributes|get-queue-attributes]], returning a single value
+ - Attribute names are kebab-skewered versions of SQS API names, e.g. `:appromixate-number-of-messages-not-visible`, etc.
 
 # SQS API
 
@@ -50,6 +59,14 @@
 (create-queue! creds queue-name & [{:keys [attrs]} {:keys [chan close?]}])
 ```
 
+  - Channel contains queue URL
+
+## Examples
+
+```clojure
+(create-queue! creds queue-name {:attrs {:delay-seconds 5}})
+```
+
 ## [delete-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
 ```clojure
 (delete-message! creds queue-url receipt-handle & [opts {:keys [chan close?]}])
@@ -69,12 +86,15 @@
 ```clojure
 (get-queue-attributes! creds queue-url attrs & [opts {:keys [chan close?]}])
 ```
-
+ - `attrs` is a vector of attribute names
+ - `
 ## [set-queue-attributes](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html)
 
 ```clojure
 (set-queue-attributes! creds queue-url name value & [opts {:keys [chan close?]}])
 ```
+
+- AFAICT, SQS only allows setting a single attribute at a time, post-creation.  `fink-nottle.sqs/set-queue-attribute!` is a more honest alias for this function.
 
 ## [get-queue-url](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueUrl.html)
 ```clojure
@@ -86,8 +106,9 @@
 ```clojure
 (list-queues! creds & [{:keys [queue-name-prefix]} {:keys [chan close?]}])
 ```
+ - Channel contains a vector of queue names
 
-## [purge-queues](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_PurgeQueues.html)
+## [purge-queue](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_PurgeQueue.html)
 ```clojure
 (purge-queue! creds queue-url & [opts {:keys [chan close?]}])
 ```
@@ -110,6 +131,12 @@
 
 ```
 
+### Examples
+
+```clojure
+(sqs/send-message! creds url {:body "body" :attrs {:x "value"}})
+```
+
 ## [receive-message](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
 
 ```clojure
@@ -120,6 +147,12 @@
 
  - Defaults to returning `:all` attributes.  Per SQS, `:attrs` is either `:all`, or a sequence of attribute names
  - Channel contains a vector of message maps
+
+### Examples
+
+```clojure
+(sqs/receive-message! creds url {:wait-seconds 2 :attrs [:x]})
+```
 
 ## [send-message-batch](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessageBatch.html)
 
