@@ -23,8 +23,7 @@
 
 - Returns a map having keys `:in-chan`, `:error-chan`
 - The in channel accepts maps, as per [[sqs/send-message!|sqs#send-message]]
-- By default, neither channel is buffered
-- Failure to consume a value from `:error-chan` will suspend the processing of values written to `:in-chan`.  Use a buffered error channel (or actually handle errors) if this behaviour is undesirable.
+- Before 0.4.7, by default neither channel was buffered - failure to consume a value from `:error-chan` would suspend the processing of values written to `:in-chan`. As of 0.4.7, the `:error-chan` uses a dropping buffer (of 10 items) by default, to avoid suspending reads from `:in-chan` when an error occurs and is not consumed.
 - `:period-ms` is the maximum amount of time to wait after a put on `:in-chan` before submitting the pending batch
 - `:threshold` (limit is 10, the default) is the size at which to immediately submit the current batch
 
